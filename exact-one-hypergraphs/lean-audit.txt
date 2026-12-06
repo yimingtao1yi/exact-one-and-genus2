@@ -1,0 +1,29 @@
+Lean verification of the exact-one hypergraph companion
+
+Source                 LayerWeights.lean
+SHA-256                5decced7a6e9c3736b78d9735cc8c176628eaf210ee39b5c657cb10a62fb4170
+Toolchain              leanprover/lean4:v4.19.0
+Compiler               Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Compiler commit        6caaee842e9495688c1567e78c0e68dbb96942aa
+Dependencies           Lean standard library
+Reproduce              lean --trust=0 -DwarningAsError=true LayerWeights.lean
+Exit code              0
+Audited declarations   17
+
+'PrivateIncidence.binom_positive' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.supportMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateIncidence.supportNodup' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.supportCount' depends on axioms: [propext]
+'PrivateIncidence.uniqueHitCount' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.minimumCount' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.minimumMembership' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrivateIncidence.minimumNodup' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.reciprocalLayer' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.minimumTotal' does not depend on any axioms
+'PrivateIncidence.minimumTail' does not depend on any axioms
+'PrivateIncidence.minimumMoment' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.minimumMean' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.minimumMeanBound' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.candidateAtMost' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.finiteDescent' depends on axioms: [propext, Quot.sound]
+'PrivateIncidence.finiteMaskCertificate' depends on axioms: [propext, Quot.sound]

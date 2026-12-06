@@ -6,9 +6,9 @@
 #set par(justify: true, leading: 0.64em, spacing: 0.8em)
 #set heading(numbering: "1.")
 #show heading.where(level: 1): it => block(above: 1.0em, below: 0.52em, text(size: 15pt, weight: "bold", it))
-#let P = math.op("Pr")
-#let E = math.op("E")
-#let L = math.op("lcm")
+#let prob = math.op("Pr")
+#let expect = math.op("E")
+#let lcmop = math.op("lcm")
 
 #align(center)[
   #text(size: 22pt, weight: "bold")[A linear remainder for the\ exact-one hypergraph problem]
@@ -44,17 +44,17 @@ $ q_(s,k) = (s binom(m-s,k-1)) / binom(m,k). $
 Use the convention $binom(a,b)=0$ for $b$ outside $0, dots, a$. Counting the single point of intersection gives this formula.
 
 *Lemma 2.* Let $K$ be the minimum of a uniform $s$-subset of $[m]$. For $1 ≤ k,s ≤ m$,
-$ q_(s,k)/k = binom(m-k,s-1)/binom(m,s) = P(K=k),
-  quad E K = (m+1)/(s+1) ≤ m/s. $
+$ q_(s,k)/k = binom(m-k,s-1)/binom(m,s) = prob(K=k),
+  quad expect K = (m+1)/(s+1) ≤ m/s. $
 *Proof.* Choosing the $s-1$ elements above the minimum gives its probability. The equality to $q_(s,k)/k$ follows by factorial cancellation, including the common zero cases. Summing tail probabilities gives
-$ E K = sum_(j=1)^m binom(m-j+1,s)/binom(m,s)
+$ expect K = sum_(j=1)^m binom(m-j+1,s)/binom(m,s)
   = binom(m+1,s+1)/binom(m,s), $
 by the hockey-stick identity. The final inequality follows from $s≤m$. #h(1fr) $square.stroked$
 
 Thus $sum_k q_(s,k)/k=1$ for every nonempty selection. Assigning real mass $n/k$ uniformly to all supports of size $k$ makes every test exactly $n$ and the total mass $n h_m$. The same symmetric weights occur in the harmonic frames of [2, §4], with singletons supplied by the component blocks.
 
 *Harmonic upper bound.* Pick an inclusion-minimal edge cover. Each of its $m$ edges has a private vertex, so choosing the whole cover counts at least $m$ vertices and $m≤n$. Restrict all incidences to the cover. A vertex of support size $k$ is counted by a uniform $s$-selection with probability $q_(k,s)$. By Lemma 2 with the roles of $s$ and $k$ interchanged, the sum over $s$ of these probabilities weighted by $1/s$ equals one. Summing over vertices therefore yields
-$ abs(V) = sum_(s=1)^m (1/s) E_(abs(S)=s) X(S) ≤ n h_m ≤ n h_n. $
+$ abs(V) = sum_(s=1)^m (1/s) expect_(abs(S)=s) X(S) ≤ n h_m ≤ n h_n. $
 The final inequality of Theorem 1 follows from $h_n≤1+ln n$. For an arbitrary family of $m$ edges, the bound in terms of $h_m$ is also Cervenjak et al.'s unique-coverage guarantee [5, Thm. 10], for which they give a polynomial-time algorithm.
 
 #pagebreak()
@@ -65,15 +65,15 @@ $ d_k=(2/5) k^(-1/4), quad b_k=floor((n/k)(1-d_k)). $
 Repetitions are allowed. The number of vertices $N=sum_k b_k$ is deterministic.
 
 Fix a nonempty $S$ of size $s$. Its count is a sum of independent Bernoulli variables with mean $mu_s$. The reduction in its mean is large for selections that would otherwise be difficult to control. Indeed Lemma 2 and convexity of $x^(-1/4)$ give
-$ mu_s ≤ n sum_(k=1)^m (1-d_k)q_(s,k)/k = n(1-E d_K), $
-$ E d_K ≥ (2/5)(E K)^(-1/4) ≥ (2/5)(s/m)^(1/4). $
+$ mu_s ≤ n sum_(k=1)^m (1-d_k)q_(s,k)/k = n(1-expect d_K), $
+$ expect d_K ≥ (2/5)(expect K)^(-1/4) ≥ (2/5)(s/m)^(1/4). $
 
 For such a sum $X$ of mean $0<mu<n$, the exponential moment is at most $exp(mu(e^lambda-1))$ for every $lambda>0$. Markov's inequality with $lambda=ln(n/mu)$ gives
-$ P(X≥n) ≤ exp(-n ln(n/mu)+n-mu) ≤ exp(-(n-mu)^2/(2n)). $
+$ prob(X≥n) ≤ exp(-n ln(n/mu)+n-mu) ≤ exp(-(n-mu)^2/(2n)). $
 For the last step use $-ln(1-z)-z≥z^2/2$ for $0≤z<1$, with $z=1-mu/n$. This follows by integration of $t/(1-t)≥t$; a zero mean gives zero failure probability directly. As $n≥25m$ and $2sqrt(x)≥2+ln x$ for $x≥1$, we have
 $ (n-mu_s)^2/(2n) ≥ (2n)/25 sqrt(s/m) ≥ 2s sqrt(m/s) ≥ s(2+ln(m/s)). $
 The last elementary inequality follows from $u≥1+ln u$ with $u=sqrt(x)$. There are at most $(e m/s)^s$ selections of size $s$. A union bound over all nonempty selections now gives
-$ P(exists S : X(S)≥n) ≤ sum_(s=1)^m e^(-s) < 1/(e-1) < 1. $
+$ prob(exists S : X(S)≥n) ≤ sum_(s=1)^m e^(-s) < 1/(e-1) < 1. $
 In particular an outcome is feasible. To count its vertices, use $sum_(k≥1) k^(-5/4)≤1+integral_1^∞ x^(-5/4) dif x=5$. The loss from rounding down is at most $m$, hence $N≥n h_m-2n-m$. Also $h_m≥1+integral_2^(m+1) dif x/x=1+ln((m+1)/2)$. Since $m+1>n/25$ and $m≤n/25$,
 $ N > n ln n - (1+ln 50+1/25)n > n ln n-5n. $
 The rational inequality $sum_(j=0)^8 (99/25)^j / j! > 50$ certifies $ln 50<99/25$. For $1≤n<25$ the claimed lower bound is negative. This proves Theorem 1. #h(1fr) $square.stroked$
@@ -83,7 +83,7 @@ The rational inequality $sum_(j=0)^8 (99/25)^j / j! > 50$ certifies $ln 50<99/25
 
 Let $F_m(n)$ maximize $sum_A a_A$ over all nonnegative integer multiplicities on the nonempty subsets of $[m]$ subject to $X(S)≤n$ for every selection. Unused labels are permitted. The averaging identity on page 2 gives $F_m(n)≤n h_m$ without any assumption of minimality.
 
-*Proposition 3.* For fixed $m,n≥1$, equality $F_m(n)=n h_m$ holds if and only if $L(1,dots,m)$ divides $n$. If there is equality, the multiplicities on the labelled supports are unique and satisfy
+*Proposition 3.* For fixed $m,n≥1$, equality $F_m(n)=n h_m$ holds if and only if the least common multiple $lcmop(1,dots,m)$ divides $n$. If there is equality, the multiplicities on the labelled supports are unique and satisfy
 $ a_A = n/(k binom(m,k)), quad k=abs(A). $
 
 *Proof.* Each nonempty selection has positive weight in the averaging identity. Equality therefore forces $X(S)=n$ for every nonempty $S$. Write $Y_T=sum_(A supset.eq T) a_A$ for each nonempty $T$. The identity
@@ -99,13 +99,13 @@ The final integral is the elementary beta integral for positive integer paramete
 
 For example, with $m=3$ and $n=6$, take two copies of each singleton, one copy of each pair, and two copies of the triple. Every nonempty selection counts six of these eleven vertices. The denominators in Proposition 3 also agree with Farhi's identity for the least common multiple of a row of Pascal's triangle [6].
 
-*Corollary 4.* With $L_m=L(1,dots,m)$, eventually $F_m(n+L_m)=F_m(n)+L_m h_m$ for each fixed $m$. Indeed, adding the configuration at $L_m$ makes $n h_m-F_m(n)$ nonincreasing along each residue class. It is nonnegative, and its successive differences are integers since $L_m h_m$ is integral. Thus it stabilizes on each of the finitely many classes.
+*Corollary 4.* With $L_m=lcmop(1,dots,m)$, eventually $F_m(n+L_m)=F_m(n)+L_m h_m$ for each fixed $m$. Indeed, adding the configuration at $L_m$ makes $n h_m-F_m(n)$ nonincreasing along each residue class. It is nonnegative, and its successive differences are integers since $L_m h_m$ is integral. Thus it stabilizes on each of the finitely many classes.
 
 #pagebreak()
 = Construction and reproducibility
 
 The lower-bound construction can be made deterministic. Put $z_s=n/mu_s>1$, which is defined because $b_1>0$. At every partial assignment of the independent supports consider
-$ Phi = sum_(emptyset≠S subset.eq [m]) E[z_(abs(S))^(X(S)-n) divides "assigned supports"]. $
+$ Phi = sum_(emptyset≠S subset.eq [m]) expect[z_(abs(S))^(X(S)-n) divides "assigned supports"]. $
 Initially $Phi<1$ by the exponential-moment calculation on page 3, before applying Markov's inequality. Every remaining uniform draw averages the potentials of its finitely many possible continuations. Choose a continuation of minimum potential. At termination $Phi<1$, whereas a selection with $X(S)≥n$ would contribute at least one. Each expectation is rational: a remaining draw of size $k$ contributes the factor $1+(z_s-1)q_(s,k)$. The algorithm is finite and uses exponential enumeration in the number of labels.
 
 The companion Python program implements both sampling and deterministic construction. It computes each $b_k$ by an integer fourth-power comparison. A separate command exhausts all selections of the supplied support multiset. For the deterministic example $n=100$, it finds a maximum of 66 among all 15 nonempty selections on 133 vertices. One sample at $n=300$ has 629 vertices and maximum 231 over 4,095 selections. These examples check the format and the implementation; the proof on page 3 applies for every $n$.

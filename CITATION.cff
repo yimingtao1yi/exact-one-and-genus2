@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "For an individual preprint use citation.bib in its directory. This citation identifies the collection."
+title: "Extremal combinatorics and computational arithmetic geometry: two research preprints"
+authors:
+  - family-names: Tao
+    given-names: Yiming
+type: dataset
+version: 1.0.0
+date-released: 2026-12-06
+repository-code: "https://github.com/yimingtao1yi/exact-one-and-genus2"
+keywords:
+  - genus two
+  - rational points
+  - cubic interpolation
+  - arithmetic geometry
+  - extremal combinatorics
+  - hypergraphs
+  - exact-one coverage
+  - conditional expectations

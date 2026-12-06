@@ -28,3 +28,10 @@ Yiming Tao initiated the project and authorized this public release. OpenAI Code
 - 恰好覆盖一次的超图极值问题的线性余项 · [A linear remainder for the exact-one hypergraph problem](exact-one-hypergraphs/paper.pdf) · [BibTeX](exact-one-hypergraphs/citation.bib)
 
 Search terms: genus-two rational points, four starting abscissae, cubic interpolation certificate, exact-one hypergraph, exactly-once coverage, linear additive remainder, 亏格二曲线有理点、四起始横坐标、恰好一次覆盖、超图极值。
+
+## Persistent identifiers
+
+Project initiator: [Yiming Tao · 陶奕名 (ORCID)](https://orcid.org/0009-0006-7843-4572). Both manuscripts are preprints.
+
+- [Four seeds for 738 rational points on a genus-two curve](https://doi.org/10.6084/m9.figshare.35234524)
+- [A linear remainder for the exact-one hypergraph problem](https://doi.org/10.6084/m9.figshare.35234545)
